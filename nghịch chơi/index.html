@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Penny Nest · Household budget</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="brand"><img src="assets/logo.svg" alt="" width="28" height="28">Penny Nest</div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-v="1" aria-selected="true">Overview</button>
+    <button role="tab" data-v="2" aria-selected="false">Transactions</button>
+    <button role="tab" data-v="3" aria-selected="false">Goals</button>
+  </div>
+  <div class="mn"><button data-a="prev" aria-label="Previous month">‹</button><b id="ml"></b><button data-a="next" aria-label="Next month">›</button><button class="ic" data-a="theme" aria-label="Switch light or dark theme">◐</button></div>
+</div>
+
+<main id="v1">
+  <section class="hero" aria-live="polite">
+    <div><p class="l" id="hl"></p><p class="big" id="hb"></p><p class="l" id="hs"></p></div>
+    <div class="r" id="hr"></div>
+  </section>
+  <div class="g4" id="g4"></div>
+  <div class="g2">
+    <section class="c"><h2>Where the money went</h2><div class="dn" id="dn"></div></section>
+    <section class="c"><h2>Budget by category</h2><div id="bud"></div></section>
+  </div>
+  <div class="g2">
+    <section class="c"><h2>Daily spending this month</h2><div class="hm" id="hm"></div><small>Darker days mean more spending.</small></section>
+    <section class="c"><h2>Income vs spending, last 6 months</h2><div id="ch"></div></section>
+  </div>
+  <div class="g2">
+    <section class="c"><h2>Upcoming recurring bills</h2><ul class="ls" id="bills"></ul></section>
+    <section class="c ins"><h2>Insights for this month</h2><div id="ins"></div></section>
+  </div>
+</main>
+
+<main id="v2" hidden>
+  <div class="g2">
+    <section class="c"><h2>Add a transaction</h2>
+      <form id="f">
+        <div class="seg full" role="group" aria-label="Type"><button type="button" id="tOut" aria-pressed="true">Expense</button><button type="button" id="tIn" aria-pressed="false">Income</button></div>
+        <select id="cat" aria-label="Category"></select>
+        <input id="amt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Amount ($)" required aria-label="Amount">
+        <input id="note" type="text" placeholder="Note, e.g. electric bill" aria-label="Note">
+        <input id="date" type="date" required aria-label="Date">
+        <label class="chk full"><input type="checkbox" id="rec"> Repeat every month</label>
+        <button class="go full" type="submit">Add transaction</button>
+      </form>
+      <p class="em"><button class="pill" data-a="demo">Load sample data</button> <button class="pill" data-a="clear">Clear everything</button></p>
+    </section>
+    <section class="c"><h2>This month’s transactions</h2><input id="q" type="search" placeholder="Search by note or category" aria-label="Search transactions" style="margin-bottom:8px"><ul class="ls" id="list"></ul></section>
+  </div>
+</main>
+
+<main id="v3" hidden>
+  <div class="g2">
+    <section class="c"><h2>New goal</h2>
+      <form id="gf"><input id="gn" placeholder="Goal name, e.g. emergency fund" required aria-label="Goal name" class="full"><input id="gt" type="number" min="1" step="1" placeholder="Target amount ($)" required aria-label="Target amount"><button class="go" type="submit">Create goal</button></form>
+    </section>
+    <section class="c"><h2>Your goals</h2><div id="goals"></div></section>
+  </div>
+</main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
